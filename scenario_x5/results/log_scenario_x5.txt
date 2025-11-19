@@ -1,0 +1,847 @@
+(.venv) [andrey@andrey scenario_x5]$ export CUDA_VISIBLE_DEVICES=0export CUDA_VISIBLE_DEVICES=0export CUDA_VISIBLE_DEVICES=0export CUDA_VISIBLE_DEVICES=0export CUDA_VISIBLE_DEVICES=0
+(.venv) [andrey@andrey scenario_x5]$ export CUDA_VISIBLE_DEVICES=0
+(.venv) [andrey@andrey scenario_x5]$ sh bin/run_all_scenarios.sh
+==== Folds split
+rm: cannot remove 'lightning_logs/': No such file or directory
+rm: cannot remove 'conf/embeddings_validation.work/': No such file or directory
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7fa09e4b6c70>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 17:01:50,422][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_7a31fa15b3   has status   PENDING
+[2025-11-19 17:01:50,429][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_7a31fa15b3   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 17:01:50,430][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 17:01:50,430][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 17537] Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+[2025-11-19 17:01:50,442][luigi-interface][INFO] - [pid 17537] Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+ERROR: [pid 17537] Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 106, in cross_val_split
+    ids_test = IdFile.read_table(self.conf, **self.conf['split']['test_id'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1661, in _make_engine
+    self.handles = get_handle(
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/common.py", line 859, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/test_ids.csv'
+[2025-11-19 17:01:51,381][luigi-interface][ERROR] - [pid 17537] Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 106, in cross_val_split
+    ids_test = IdFile.read_table(self.conf, **self.conf['split']['test_id'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1661, in _make_engine
+    self.handles = get_handle(
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/common.py", line 859, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/test_ids.csv'
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_7a31fa15b3   has status   FAILED
+[2025-11-19 17:01:51,413][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_7a31fa15b3   has status   FAILED
+INFO: Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 17:01:51,414][luigi-interface][INFO] - Worker Worker(salt=6116308100, workers=10, host=andrey, username=andrey, pid=17518) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 1 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 17:01:51,416][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 1 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fa09e4b6c70>)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+==== Device cuda:0 will be used
+
+==== Main track
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.cpc.CpcModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.SopNspModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.SopNspModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.RtdModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['data_module.train_data.splitter.split_count=2', 'data_module.valid_data.splitter.split_count=2', 'pl_module.validation_metric.K=1', 'trainer.max_epochs=60', 'pl_module.lr_scheduler_partial.step_size=6', 'model_path=models/mles_model2.p', 'logger_name=mles_model2']
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: ['model_path=models/mles_model2.p', 'embed_file_name=mles2_embeddings']
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7f4874d142e0>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 17:03:25,424][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_d5088d4e90   has status   PENDING
+[2025-11-19 17:03:25,450][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_d5088d4e90   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_barlow_twins_emb_lgbm_6fbf3b6bd6   has status   PENDING
+[2025-11-19 17:03:25,451][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_barlow_twins_emb_lgbm_6fbf3b6bd6   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_4_ce57596f27   has status   PENDING
+[2025-11-19 17:03:25,452][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_4_ce57596f27   has status   PENDING
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_01e8e0ea8c   has status   PENDING
+[2025-11-19 17:03:25,453][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_01e8e0ea8c   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_3_51e772a089   has status   PENDING
+[2025-11-19 17:03:25,454][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_3_51e772a089   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_2_d2ae553f68   has status   PENDING
+[2025-11-19 17:03:25,455][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_2_d2ae553f68   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_1_4cd7a8a412   has status   PENDING
+[2025-11-19 17:03:25,455][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_1_4cd7a8a412   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_0_d23d82de80   has status   PENDING
+[2025-11-19 17:03:25,456][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_0_d23d82de80   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_mles2_embeddings_lgbm_0f8665a98f   has status   PENDING
+[2025-11-19 17:03:25,458][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_mles2_embeddings_lgbm_0f8665a98f   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_4_3a632b6582   has status   PENDING
+[2025-11-19 17:03:25,459][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_4_3a632b6582   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_3_e73d27a111   has status   PENDING
+[2025-11-19 17:03:25,459][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_3_e73d27a111   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_2_c9f4eda820   has status   PENDING
+[2025-11-19 17:03:25,461][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_2_c9f4eda820   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_1_9f52883184   has status   PENDING
+[2025-11-19 17:03:25,462][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_1_9f52883184   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_0_7f418186ee   has status   PENDING
+[2025-11-19 17:03:25,463][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_0_7f418186ee   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_rtd_embeddings_lgbm_6c1bdf3405   has status   PENDING
+[2025-11-19 17:03:25,464][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_rtd_embeddings_lgbm_6c1bdf3405   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_4_0498886c0a   has status   PENDING
+[2025-11-19 17:03:25,465][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_4_0498886c0a   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_3_078f186ef3   has status   PENDING
+[2025-11-19 17:03:25,466][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_3_078f186ef3   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_2_1dc683e645   has status   PENDING
+[2025-11-19 17:03:25,467][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_2_1dc683e645   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_1_fd2a656c91   has status   PENDING
+[2025-11-19 17:03:25,468][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_1_fd2a656c91   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_0_2e57fdbec4   has status   PENDING
+[2025-11-19 17:03:25,469][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_0_2e57fdbec4   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_nsp_embeddings_lgbm_44b38ab8ac   has status   PENDING
+[2025-11-19 17:03:25,471][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_nsp_embeddings_lgbm_44b38ab8ac   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_4_f245e9e920   has status   PENDING
+[2025-11-19 17:03:25,472][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_4_f245e9e920   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_3_338dcab3f9   has status   PENDING
+[2025-11-19 17:03:25,472][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_3_338dcab3f9   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_2_5f9b051583   has status   PENDING
+[2025-11-19 17:03:25,473][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_2_5f9b051583   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_1_02ce0ba142   has status   PENDING
+[2025-11-19 17:03:25,474][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_1_02ce0ba142   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_0_72f81c6e0a   has status   PENDING
+[2025-11-19 17:03:25,474][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_0_72f81c6e0a   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_sop_embeddings_lgbm_703c95f5bd   has status   PENDING
+[2025-11-19 17:03:25,476][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_sop_embeddings_lgbm_703c95f5bd   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_4_78743b4355   has status   PENDING
+[2025-11-19 17:03:25,477][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_4_78743b4355   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_3_8888ae6552   has status   PENDING
+[2025-11-19 17:03:25,478][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_3_8888ae6552   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_2_2eba626d0c   has status   PENDING
+[2025-11-19 17:03:25,479][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_2_2eba626d0c   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_1_7328d048fc   has status   PENDING
+[2025-11-19 17:03:25,480][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_1_7328d048fc   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_0_d6ee952335   has status   PENDING
+[2025-11-19 17:03:25,481][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_0_d6ee952335   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_cpc_embeddings_lgbm_31c202cab6   has status   PENDING
+[2025-11-19 17:03:25,483][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_cpc_embeddings_lgbm_31c202cab6   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_4_a5acf995fe   has status   PENDING
+[2025-11-19 17:03:25,484][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_4_a5acf995fe   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_3_c380f9e41f   has status   PENDING
+[2025-11-19 17:03:25,485][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_3_c380f9e41f   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_2_7087f8d6f2   has status   PENDING
+[2025-11-19 17:03:25,485][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_2_7087f8d6f2   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_1_e678e0b9e9   has status   PENDING
+[2025-11-19 17:03:25,486][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_1_e678e0b9e9   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_0_2dd54ca62a   has status   PENDING
+[2025-11-19 17:03:25,488][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_0_2dd54ca62a   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_mles_embeddings_lgbm_b29a18f99a   has status   PENDING
+[2025-11-19 17:03:25,490][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_mles_embeddings_lgbm_b29a18f99a   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_4_7b061b024b   has status   PENDING
+[2025-11-19 17:03:25,491][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_4_7b061b024b   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_3_6115c4f3a4   has status   PENDING
+[2025-11-19 17:03:25,492][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_3_6115c4f3a4   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_2_9fb5a75483   has status   PENDING
+[2025-11-19 17:03:25,493][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_2_9fb5a75483   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_1_29fe52753b   has status   PENDING
+[2025-11-19 17:03:25,494][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_1_29fe52753b   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_0_94cc0880f7   has status   PENDING
+[2025-11-19 17:03:25,494][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_0_94cc0880f7   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_random_encoder_lgbm_fdc6344947   has status   PENDING
+[2025-11-19 17:03:25,496][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_random_encoder_lgbm_fdc6344947   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_4_ada31d7943   has status   PENDING
+[2025-11-19 17:03:25,497][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_4_ada31d7943   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_3_2710585f9f   has status   PENDING
+[2025-11-19 17:03:25,498][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_3_2710585f9f   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_2_5b3c9414cb   has status   PENDING
+[2025-11-19 17:03:25,499][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_2_5b3c9414cb   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_1_8e74a4c1ab   has status   PENDING
+[2025-11-19 17:03:25,500][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_1_8e74a4c1ab   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_0_5968f45e3e   has status   PENDING
+[2025-11-19 17:03:25,502][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_0_5968f45e3e   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_baseline_lgbm_41819724e6   has status   PENDING
+[2025-11-19 17:03:25,504][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_baseline_lgbm_41819724e6   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_4_e679fd1ac0   has status   PENDING
+[2025-11-19 17:03:25,505][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_4_e679fd1ac0   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_3_4e34b0cd23   has status   PENDING
+[2025-11-19 17:03:25,507][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_3_4e34b0cd23   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_2_d2b5f4523e   has status   PENDING
+[2025-11-19 17:03:25,509][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_2_d2b5f4523e   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_1_77bfce4cb9   has status   PENDING
+[2025-11-19 17:03:25,510][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_1_77bfce4cb9   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_0_734ab46971   has status   PENDING
+[2025-11-19 17:03:25,510][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_0_734ab46971   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 17:03:25,511][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 17:03:25,511][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 18504] Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+[2025-11-19 17:03:25,519][luigi-interface][INFO] - [pid 18504] Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+ERROR: [pid 18504] Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 106, in cross_val_split
+    ids_test = IdFile.read_table(self.conf, **self.conf['split']['test_id'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1661, in _make_engine
+    self.handles = get_handle(
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/common.py", line 859, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/test_ids.csv'
+[2025-11-19 17:03:26,445][luigi-interface][ERROR] - [pid 18504] Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 106, in cross_val_split
+    ids_test = IdFile.read_table(self.conf, **self.conf['split']['test_id'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1661, in _make_engine
+    self.handles = get_handle(
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/common.py", line 859, in get_handle
+    handle = open(
+FileNotFoundError: [Errno 2] No such file or directory: '/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/test_ids.csv'
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_01e8e0ea8c   has status   FAILED
+[2025-11-19 17:03:26,469][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_01e8e0ea8c   has status   FAILED
+INFO: Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 17:03:26,470][luigi-interface][INFO] - Worker Worker(salt=032156134, workers=10, host=andrey, username=andrey, pid=18486) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 56 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+* 55 were left pending, among these:
+    * 55 had failed dependencies:
+        - 45 FoldEstimator(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, model_name=lgbm, feature_name=barlow_twins_embeddings, fold_id=0, total_cpu_count=20) ...
+        - 9 ReportByFolds(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, total_cpu_count=20, model_name=lgbm, feature_name=barlow_twins_embeddings) ...
+        - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, total_cpu_count=20)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 17:03:26,492][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 56 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>)
+* 55 were left pending, among these:
+    * 55 had failed dependencies:
+        - 45 FoldEstimator(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, model_name=lgbm, feature_name=barlow_twins_embeddings, fold_id=0, total_cpu_count=20) ...
+        - 9 ReportByFolds(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, total_cpu_count=20, model_name=lgbm, feature_name=barlow_twins_embeddings) ...
+        - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f4874d142e0>, total_cpu_count=20)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.RtdModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+cp: cannot stat 'models/barlow_twins_model.p': No such file or directory
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7f7d87ff2f40>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 17:04:10,213][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_80269442fb   has status   PENDING
+[2025-11-19 17:04:10,234][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_80269442fb   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_6ad703e068   has status   PENDING
+[2025-11-19 17:04:10,235][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_6ad703e068   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_dd35470ccc   has status   PENDING
+[2025-11-19 17:04:10,235][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_dd35470ccc   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_fe0593c31a   has status   PENDING
+[2025-11-19 17:04:10,236][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_fe0593c31a   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_3a76ffaee3   has status   PENDING
+[2025-11-19 17:04:10,236][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_3a76ffaee3   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_b57374112d   has status   PENDING
+[2025-11-19 17:04:10,237][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_b57374112d   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 17:04:10,237][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 17:04:10,237][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 18687] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/barlow_twins_finetuning_results.json)
+[2025-11-19 17:04:10,244][luigi-interface][INFO] - [pid 18687] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/barlow_twins_finetuning_results.json)
+INFO: [pid 18687] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/barlow_twins_finetuning_results.json)
+[2025-11-19 17:04:10,249][luigi-interface][INFO] - [pid 18687] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/barlow_twins_finetuning_results.json)
+INFO: [pid 18688] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/cpc_finetuning_results.json)
+[2025-11-19 17:04:10,250][luigi-interface][INFO] - [pid 18688] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/cpc_finetuning_results.json)
+INFO: [pid 18688] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/cpc_finetuning_results.json)
+[2025-11-19 17:04:10,255][luigi-interface][INFO] - [pid 18688] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/cpc_finetuning_results.json)
+INFO: [pid 18690] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/mles_finetuning_results.json)
+[2025-11-19 17:04:10,257][luigi-interface][INFO] - [pid 18690] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/mles_finetuning_results.json)
+INFO: [pid 18690] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/mles_finetuning_results.json)
+[2025-11-19 17:04:10,263][luigi-interface][INFO] - [pid 18690] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/mles_finetuning_results.json)
+INFO: [pid 18692] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/fit_target_results.json)
+[2025-11-19 17:04:10,264][luigi-interface][INFO] - [pid 18692] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/fit_target_results.json)
+INFO: [pid 18692] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/fit_target_results.json)
+[2025-11-19 17:04:10,268][luigi-interface][INFO] - [pid 18692] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/fit_target_results.json)
+INFO: [pid 18694] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/rtd_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_6ad703e068   has status   DONE
+[2025-11-19 17:04:10,273][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_6ad703e068   has status   DONE
+[2025-11-19 17:04:10,272][luigi-interface][INFO] - [pid 18694] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/rtd_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_fe0593c31a   has status   DONE
+[2025-11-19 17:04:10,275][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_fe0593c31a   has status   DONE
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_3a76ffaee3   has status   DONE
+[2025-11-19 17:04:10,276][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_3a76ffaee3   has status   DONE
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_b57374112d   has status   DONE
+[2025-11-19 17:04:10,278][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_b57374112d   has status   DONE
+INFO: [pid 18694] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/rtd_finetuning_results.json)
+[2025-11-19 17:04:10,277][luigi-interface][INFO] - [pid 18694] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/results/rtd_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_dd35470ccc   has status   DONE
+[2025-11-19 17:04:10,282][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_dd35470ccc   has status   DONE
+INFO: [pid 18697] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+[2025-11-19 17:04:10,288][luigi-interface][INFO] - [pid 18697] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) running   ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+INFO: [pid 18697] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+[2025-11-19 17:04:10,416][luigi-interface][INFO] - [pid 18697] Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) done      ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_80269442fb   has status   DONE
+[2025-11-19 17:04:10,418][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_80269442fb   has status   DONE
+INFO: Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 17:04:10,418][luigi-interface][INFO] - Worker Worker(salt=1012622955, workers=10, host=andrey, username=andrey, pid=18665) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 6 tasks of which:
+* 6 ran successfully:
+    - 5 ExternalScore(...)
+    - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 17:04:10,422][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 6 tasks of which:
+* 6 ran successfully:
+    - 5 ExternalScore(...)
+    - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f7d87ff2f40>, total_cpu_count=20)
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+(.venv) [andrey@andrey scenario_x5]$

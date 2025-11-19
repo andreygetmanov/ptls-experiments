@@ -1,0 +1,5 @@
+load_source_data       : Loaded 45786568 rows from "/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/purchases.csv"
+load_source_data       : Loaded 45786568 rows in total
+join_dict              : Join with "/home/andrey/PycharmProjects/ptls-experiments/scenario_x5/data/products.csv" done. New 10 columns joined
+_td_datetime           : Datetime-to-unix-timestamp time transformation
+trx_to_features        : Feature collection in progress ...

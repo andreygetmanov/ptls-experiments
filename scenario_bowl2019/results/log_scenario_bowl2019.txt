@@ -1,0 +1,1228 @@
+(.venv) [andrey@andrey ptls-experiments]$ cd scenario_bowl2019
+(.venv) [andrey@andrey scenario_bowl2019]$ sh bin/get-data.sh
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   124  100   124    0     0    370      0 --:--:-- --:--:-- --:--:--   371
+100  1356  100  1356    0     0   1700      0 --:--:-- --:--:-- --:--:--     0
+100  387M  100  387M    0     0  9585k      0  0:00:41  0:00:41 --:--:--  9.7M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   123  100   123    0     0    295      0 --:--:-- --:--:-- --:--:--   294
+100  1356  100  1356    0     0   2133      0 --:--:-- --:--:-- --:--:--  2133
+100 39.8M  100 39.8M    0     0  6999k      0  0:00:05  0:00:05 --:--:-- 8880k
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   131  100   131    0     0    318      0 --:--:-- --:--:-- --:--:--   317
+100  1378  100  1378    0     0   2247      0 --:--:-- --:--:-- --:--:--  2247
+100  258k  100  258k    0     0   167k      0  0:00:01  0:00:01 --:--:-- 19.2M
+gzip: *.csv.gz: No such file or directory
+(.venv) [andrey@andrey scenario_bowl2019]$ sh bin/make-datasets-spark.sh
+25/11/19 16:34:42 INFO SparkContext: Running Spark version 3.5.7
+25/11/19 16:34:42 INFO SparkContext: OS info Linux, 6.15.9-2-MANJARO, amd64
+25/11/19 16:34:42 INFO SparkContext: Java version 17.0.16
+25/11/19 16:34:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+25/11/19 16:34:42 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+25/11/19 16:34:42 INFO ResourceUtils: ==============================================================
+25/11/19 16:34:42 INFO ResourceUtils: No custom resources configured for spark.driver.
+25/11/19 16:34:42 INFO ResourceUtils: ==============================================================
+25/11/19 16:34:42 INFO SparkContext: Submitted application: Blow 2019 Make Dataset
+25/11/19 16:34:42 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+25/11/19 16:34:42 INFO ResourceProfile: Limiting resource is cpu
+25/11/19 16:34:42 INFO ResourceProfileManager: Added ResourceProfile id: 0
+25/11/19 16:34:42 INFO SecurityManager: Changing view acls to: andrey
+25/11/19 16:34:42 INFO SecurityManager: Changing modify acls to: andrey
+25/11/19 16:34:42 INFO SecurityManager: Changing view acls groups to:
+25/11/19 16:34:42 INFO SecurityManager: Changing modify acls groups to:
+25/11/19 16:34:42 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: andrey; groups with view permissions: EMPTY; users with modify permissions: andrey; groups with modify permissions: EMPTY
+25/11/19 16:34:43 INFO Utils: Successfully started service 'sparkDriver' on port 42947.
+25/11/19 16:34:43 INFO SparkEnv: Registering MapOutputTracker
+25/11/19 16:34:43 INFO SparkEnv: Registering BlockManagerMaster
+25/11/19 16:34:43 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+25/11/19 16:34:43 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+25/11/19 16:34:43 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+25/11/19 16:34:43 INFO DiskBlockManager: Created local directory at /home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/.spark_local_dir/blockmgr-2fec04dc-3666-4e19-b5ec-be679258cd47
+25/11/19 16:34:43 INFO MemoryStore: MemoryStore started with capacity 32.2 GiB
+25/11/19 16:34:43 INFO SparkEnv: Registering OutputCommitCoordinator
+25/11/19 16:34:43 INFO JettyUtils: Start Jetty 127.0.0.1:4041 for SparkUI
+25/11/19 16:34:43 INFO Utils: Successfully started service 'SparkUI' on port 4041.
+25/11/19 16:34:43 INFO Executor: Starting executor ID driver on host localhost
+25/11/19 16:34:43 INFO Executor: OS info Linux, 6.15.9-2-MANJARO, amd64
+25/11/19 16:34:43 INFO Executor: Java version 17.0.16
+25/11/19 16:34:43 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+25/11/19 16:34:43 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@179ddfa6 for default.
+25/11/19 16:34:43 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38155.
+25/11/19 16:34:43 INFO NettyBlockTransferService: Server created on localhost:38155
+25/11/19 16:34:43 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+25/11/19 16:34:43 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 38155, None)
+25/11/19 16:34:43 INFO BlockManagerMasterEndpoint: Registering block manager localhost:38155 with 32.2 GiB RAM, BlockManagerId(driver, localhost, 38155, None)
+25/11/19 16:34:43 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 38155, None)
+25/11/19 16:34:43 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 38155, None)
+25/11/19 16:34:43 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+25/11/19 16:34:43 INFO SharedState: Warehouse path is 'file:/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/spark-warehouse'.
+25/11/19 16:34:44 INFO InMemoryFileIndex: It took 47 ms to list leaf files for 1 paths.
+25/11/19 16:34:44 INFO InMemoryFileIndex: It took 2 ms to list leaf files for 1 paths.
+25/11/19 16:34:46 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:46 INFO FileSourceStrategy: Post-Scan Filters: (length(trim(value#0, None)) > 0)
+25/11/19 16:34:46 INFO CodeGenerator: Code generated in 163.756747 ms
+25/11/19 16:34:46 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 284.6 KiB, free 32.2 GiB)
+25/11/19 16:34:46 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:46 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:46 INFO SparkContext: Created broadcast 0 from load_source_data
+25/11/19 16:34:46 INFO FileSourceScanExec: Planning scan with bin packing, max size: 51367432 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:46 INFO SparkContext: Starting job: load_source_data
+25/11/19 16:34:47 INFO DAGScheduler: Got job 0 (load_source_data) with 1 output partitions
+25/11/19 16:34:47 INFO DAGScheduler: Final stage: ResultStage 0 (load_source_data)
+25/11/19 16:34:47 INFO DAGScheduler: Parents of final stage: List()
+25/11/19 16:34:47 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:47 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at load_source_data), which has no missing parents
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 13.5 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on localhost:38155 (size: 6.4 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:47 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at load_source_data) (first 15 tasks are for partitions Vector(0))
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+25/11/19 16:34:47 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (localhost, executor driver, partition 0, PROCESS_LOCAL, 9647 bytes)
+25/11/19 16:34:47 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+25/11/19 16:34:47 INFO CodeGenerator: Code generated in 15.613805 ms
+25/11/19 16:34:47 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 0-51367432, partition values: [empty row]
+25/11/19 16:34:47 INFO CodeGenerator: Code generated in 12.968729 ms
+25/11/19 16:34:47 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1807 bytes result sent to driver
+25/11/19 16:34:47 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 216 ms on localhost (executor driver) (1/1)
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool
+25/11/19 16:34:47 INFO DAGScheduler: ResultStage 0 (load_source_data) finished in 0.362 s
+25/11/19 16:34:47 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+25/11/19 16:34:47 INFO DAGScheduler: Job 0 finished: load_source_data, took 0.405387 s
+25/11/19 16:34:47 INFO CodeGenerator: Code generated in 15.123425 ms
+25/11/19 16:34:47 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:47 INFO FileSourceStrategy: Post-Scan Filters:
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 284.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO SparkContext: Created broadcast 2 from load_source_data
+25/11/19 16:34:47 INFO FileSourceScanExec: Planning scan with bin packing, max size: 51367432 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:47 INFO InMemoryFileIndex: It took 2 ms to list leaf files for 1 paths.
+25/11/19 16:34:47 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
+25/11/19 16:34:47 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:47 INFO FileSourceStrategy: Post-Scan Filters: (length(trim(value#19, None)) > 0)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 284.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO SparkContext: Created broadcast 3 from load_source_data
+25/11/19 16:34:47 INFO FileSourceScanExec: Planning scan with bin packing, max size: 5752859 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:47 INFO SparkContext: Starting job: load_source_data
+25/11/19 16:34:47 INFO DAGScheduler: Got job 1 (load_source_data) with 1 output partitions
+25/11/19 16:34:47 INFO DAGScheduler: Final stage: ResultStage 1 (load_source_data)
+25/11/19 16:34:47 INFO DAGScheduler: Parents of final stage: List()
+25/11/19 16:34:47 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:47 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[13] at load_source_data), which has no missing parents
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 13.5 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on localhost:38155 (size: 6.4 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:47 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[13] at load_source_data) (first 15 tasks are for partitions Vector(0))
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+25/11/19 16:34:47 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (localhost, executor driver, partition 0, PROCESS_LOCAL, 9646 bytes)
+25/11/19 16:34:47 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+25/11/19 16:34:47 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 0-5752859, partition values: [empty row]
+25/11/19 16:34:47 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 1641 bytes result sent to driver
+25/11/19 16:34:47 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 24 ms on localhost (executor driver) (1/1)
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool
+25/11/19 16:34:47 INFO DAGScheduler: ResultStage 1 (load_source_data) finished in 0.034 s
+25/11/19 16:34:47 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+25/11/19 16:34:47 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+25/11/19 16:34:47 INFO DAGScheduler: Job 1 finished: load_source_data, took 0.038953 s
+25/11/19 16:34:47 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:47 INFO FileSourceStrategy: Post-Scan Filters:
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 284.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO SparkContext: Created broadcast 5 from load_source_data
+25/11/19 16:34:47 INFO FileSourceScanExec: Planning scan with bin packing, max size: 5752859 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:47 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:47 INFO FileSourceStrategy: Post-Scan Filters:
+25/11/19 16:34:47 INFO BlockManagerInfo: Removed broadcast_3_piece0 on localhost:38155 in memory (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:47 INFO BlockManagerInfo: Removed broadcast_2_piece0 on localhost:38155 in memory (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Removed broadcast_5_piece0 on localhost:38155 in memory (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Removed broadcast_4_piece0 on localhost:38155 in memory (size: 6.4 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Removed broadcast_0_piece0 on localhost:38155 in memory (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Removed broadcast_1_piece0 on localhost:38155 in memory (size: 6.4 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO CodeGenerator: Code generated in 22.716687 ms
+25/11/19 16:34:48 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 284.4 KiB, free 32.2 GiB)
+25/11/19 16:34:48 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO SparkContext: Created broadcast 6 from load_source_data
+25/11/19 16:34:48 INFO FileSourceScanExec: Planning scan with bin packing, max size: 51367432 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:48 INFO DAGScheduler: Registering RDD 23 (load_source_data) as input to shuffle 0
+25/11/19 16:34:48 INFO DAGScheduler: Got map stage job 2 (load_source_data) with 8 output partitions
+25/11/19 16:34:48 INFO DAGScheduler: Final stage: ShuffleMapStage 2 (load_source_data)
+25/11/19 16:34:48 INFO DAGScheduler: Parents of final stage: List()
+25/11/19 16:34:48 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:48 INFO DAGScheduler: Submitting ShuffleMapStage 2 (MapPartitionsRDD[23] at load_source_data), which has no missing parents
+25/11/19 16:34:48 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 18.1 KiB, free 32.2 GiB)
+25/11/19 16:34:48 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 8.9 KiB, free 32.2 GiB)
+25/11/19 16:34:48 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on localhost:38155 (size: 8.9 KiB, free: 32.2 GiB)
+25/11/19 16:34:48 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:48 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 2 (MapPartitionsRDD[23] at load_source_data) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+25/11/19 16:34:48 INFO TaskSchedulerImpl: Adding task set 2.0 with 8 tasks resource profile 0
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) (localhost, executor driver, partition 0, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 1.0 in stage 2.0 (TID 3) (localhost, executor driver, partition 1, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 2.0 in stage 2.0 (TID 4) (localhost, executor driver, partition 2, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 3.0 in stage 2.0 (TID 5) (localhost, executor driver, partition 3, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 4.0 in stage 2.0 (TID 6) (localhost, executor driver, partition 4, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 5.0 in stage 2.0 (TID 7) (localhost, executor driver, partition 5, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 6.0 in stage 2.0 (TID 8) (localhost, executor driver, partition 6, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO TaskSetManager: Starting task 7.0 in stage 2.0 (TID 9) (localhost, executor driver, partition 7, PROCESS_LOCAL, 9636 bytes)
+25/11/19 16:34:48 INFO Executor: Running task 0.0 in stage 2.0 (TID 2)
+25/11/19 16:34:48 INFO Executor: Running task 1.0 in stage 2.0 (TID 3)
+25/11/19 16:34:48 INFO Executor: Running task 2.0 in stage 2.0 (TID 4)
+25/11/19 16:34:48 INFO Executor: Running task 3.0 in stage 2.0 (TID 5)
+25/11/19 16:34:48 INFO Executor: Running task 4.0 in stage 2.0 (TID 6)
+25/11/19 16:34:48 INFO Executor: Running task 5.0 in stage 2.0 (TID 7)
+25/11/19 16:34:48 INFO Executor: Running task 6.0 in stage 2.0 (TID 8)
+25/11/19 16:34:48 INFO Executor: Running task 7.0 in stage 2.0 (TID 9)
+25/11/19 16:34:48 INFO CodeGenerator: Code generated in 18.943224 ms
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 308204592-359572024, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 154102296-205469728, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 51367432-102734864, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 102734864-154102296, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 256837160-308204592, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 205469728-256837160, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 0-51367432, partition values: [empty row]
+25/11/19 16:34:48 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/train.csv, range: 359572024-406745157, partition values: [empty row]
+25/11/19 16:34:48 INFO CodeGenerator: Code generated in 12.203462 ms
+25/11/19 16:34:50 INFO Executor: Finished task 7.0 in stage 2.0 (TID 9). 2011 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 7.0 in stage 2.0 (TID 9) in 2182 ms on localhost (executor driver) (1/8)
+25/11/19 16:34:50 INFO Executor: Finished task 4.0 in stage 2.0 (TID 6). 2011 bytes result sent to driver
+25/11/19 16:34:50 INFO Executor: Finished task 5.0 in stage 2.0 (TID 7). 2011 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 4.0 in stage 2.0 (TID 6) in 2244 ms on localhost (executor driver) (2/8)
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 5.0 in stage 2.0 (TID 7) in 2243 ms on localhost (executor driver) (3/8)
+25/11/19 16:34:50 INFO Executor: Finished task 0.0 in stage 2.0 (TID 2). 1968 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 2265 ms on localhost (executor driver) (4/8)
+25/11/19 16:34:50 INFO Executor: Finished task 6.0 in stage 2.0 (TID 8). 1968 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 6.0 in stage 2.0 (TID 8) in 2315 ms on localhost (executor driver) (5/8)
+25/11/19 16:34:50 INFO Executor: Finished task 1.0 in stage 2.0 (TID 3). 1968 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 1.0 in stage 2.0 (TID 3) in 2359 ms on localhost (executor driver) (6/8)
+25/11/19 16:34:50 INFO Executor: Finished task 2.0 in stage 2.0 (TID 4). 1968 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 2.0 in stage 2.0 (TID 4) in 2365 ms on localhost (executor driver) (7/8)
+25/11/19 16:34:50 INFO Executor: Finished task 3.0 in stage 2.0 (TID 5). 1968 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 3.0 in stage 2.0 (TID 5) in 2408 ms on localhost (executor driver) (8/8)
+25/11/19 16:34:50 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool
+25/11/19 16:34:50 INFO DAGScheduler: ShuffleMapStage 2 (load_source_data) finished in 2.450 s
+25/11/19 16:34:50 INFO DAGScheduler: looking for newly runnable stages
+25/11/19 16:34:50 INFO DAGScheduler: running: Set()
+25/11/19 16:34:50 INFO DAGScheduler: waiting: Set()
+25/11/19 16:34:50 INFO DAGScheduler: failed: Set()
+25/11/19 16:34:50 INFO CodeGenerator: Code generated in 11.820116 ms
+25/11/19 16:34:50 INFO SparkContext: Starting job: load_source_data
+25/11/19 16:34:50 INFO DAGScheduler: Got job 3 (load_source_data) with 1 output partitions
+25/11/19 16:34:50 INFO DAGScheduler: Final stage: ResultStage 4 (load_source_data)
+25/11/19 16:34:50 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 3)
+25/11/19 16:34:50 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:50 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[26] at load_source_data), which has no missing parents
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 12.5 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 5.9 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on localhost:38155 (size: 5.9 KiB, free: 32.2 GiB)
+25/11/19 16:34:50 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:50 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[26] at load_source_data) (first 15 tasks are for partitions Vector(0))
+25/11/19 16:34:50 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 10) (localhost, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+25/11/19 16:34:50 INFO Executor: Running task 0.0 in stage 4.0 (TID 10)
+25/11/19 16:34:50 INFO ShuffleBlockFetcherIterator: Getting 8 (480.0 B) non-empty blocks including 8 (480.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+25/11/19 16:34:50 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 9 ms
+25/11/19 16:34:50 INFO CodeGenerator: Code generated in 10.393731 ms
+25/11/19 16:34:50 INFO Executor: Finished task 0.0 in stage 4.0 (TID 10). 3995 bytes result sent to driver
+25/11/19 16:34:50 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 10) in 60 ms on localhost (executor driver) (1/1)
+25/11/19 16:34:50 INFO TaskSchedulerImpl: Removed TaskSet 4.0, whose tasks have all completed, from pool
+25/11/19 16:34:50 INFO DAGScheduler: ResultStage 4 (load_source_data) finished in 0.068 s
+25/11/19 16:34:50 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+25/11/19 16:34:50 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+25/11/19 16:34:50 INFO DAGScheduler: Job 3 finished: load_source_data, took 0.080970 s
+load_transactions      : Loaded 3101033 records from "train.csv"
+25/11/19 16:34:50 INFO FileSourceStrategy: Pushed Filters:
+25/11/19 16:34:50 INFO FileSourceStrategy: Post-Scan Filters:
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 284.4 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 34.6 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on localhost:38155 (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:50 INFO SparkContext: Created broadcast 9 from load_source_data
+25/11/19 16:34:50 INFO FileSourceScanExec: Planning scan with bin packing, max size: 5752859 bytes, open cost is considered as scanning 4194304 bytes.
+25/11/19 16:34:50 INFO DAGScheduler: Registering RDD 30 (load_source_data) as input to shuffle 1
+25/11/19 16:34:50 INFO DAGScheduler: Got map stage job 4 (load_source_data) with 8 output partitions
+25/11/19 16:34:50 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (load_source_data)
+25/11/19 16:34:50 INFO DAGScheduler: Parents of final stage: List()
+25/11/19 16:34:50 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:50 INFO DAGScheduler: Submitting ShuffleMapStage 5 (MapPartitionsRDD[30] at load_source_data), which has no missing parents
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 17.8 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 8.8 KiB, free 32.2 GiB)
+25/11/19 16:34:50 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on localhost:38155 (size: 8.8 KiB, free: 32.2 GiB)
+25/11/19 16:34:50 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:50 INFO DAGScheduler: Submitting 8 missing tasks from ShuffleMapStage 5 (MapPartitionsRDD[30] at load_source_data) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7))
+25/11/19 16:34:50 INFO TaskSchedulerImpl: Adding task set 5.0 with 8 tasks resource profile 0
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 11) (localhost, executor driver, partition 0, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 12) (localhost, executor driver, partition 1, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 13) (localhost, executor driver, partition 2, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 14) (localhost, executor driver, partition 3, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 4.0 in stage 5.0 (TID 15) (localhost, executor driver, partition 4, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 5.0 in stage 5.0 (TID 16) (localhost, executor driver, partition 5, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 6.0 in stage 5.0 (TID 17) (localhost, executor driver, partition 6, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO TaskSetManager: Starting task 7.0 in stage 5.0 (TID 18) (localhost, executor driver, partition 7, PROCESS_LOCAL, 9635 bytes)
+25/11/19 16:34:50 INFO Executor: Running task 0.0 in stage 5.0 (TID 11)
+25/11/19 16:34:50 INFO Executor: Running task 1.0 in stage 5.0 (TID 12)
+25/11/19 16:34:50 INFO Executor: Running task 3.0 in stage 5.0 (TID 14)
+25/11/19 16:34:50 INFO Executor: Running task 7.0 in stage 5.0 (TID 18)
+25/11/19 16:34:50 INFO Executor: Running task 2.0 in stage 5.0 (TID 13)
+25/11/19 16:34:50 INFO Executor: Running task 4.0 in stage 5.0 (TID 15)
+25/11/19 16:34:50 INFO Executor: Running task 6.0 in stage 5.0 (TID 17)
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 0-5752859, partition values: [empty row]
+25/11/19 16:34:50 INFO Executor: Running task 5.0 in stage 5.0 (TID 16)
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 5752859-11505718, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 11505718-17258577, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 17258577-23011436, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 23011436-28764295, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 34517154-40270013, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 40270013-41828575, partition values: [empty row]
+25/11/19 16:34:50 INFO FileScanRDD: Reading File path: file:///home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/test.csv, range: 28764295-34517154, partition values: [empty row]
+25/11/19 16:34:51 INFO Executor: Finished task 7.0 in stage 5.0 (TID 18). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO BlockManagerInfo: Removed broadcast_8_piece0 on localhost:38155 in memory (size: 5.9 KiB, free: 32.2 GiB)
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 7.0 in stage 5.0 (TID 18) in 226 ms on localhost (executor driver) (1/8)
+25/11/19 16:34:51 INFO BlockManagerInfo: Removed broadcast_6_piece0 on localhost:38155 in memory (size: 34.6 KiB, free: 32.2 GiB)
+25/11/19 16:34:51 INFO BlockManagerInfo: Removed broadcast_7_piece0 on localhost:38155 in memory (size: 8.9 KiB, free: 32.2 GiB)
+25/11/19 16:34:51 INFO Executor: Finished task 4.0 in stage 5.0 (TID 15). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 4.0 in stage 5.0 (TID 15) in 405 ms on localhost (executor driver) (2/8)
+25/11/19 16:34:51 INFO Executor: Finished task 3.0 in stage 5.0 (TID 14). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 14) in 414 ms on localhost (executor driver) (3/8)
+25/11/19 16:34:51 INFO Executor: Finished task 0.0 in stage 5.0 (TID 11). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO Executor: Finished task 5.0 in stage 5.0 (TID 16). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 11) in 428 ms on localhost (executor driver) (4/8)
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 5.0 in stage 5.0 (TID 16) in 421 ms on localhost (executor driver) (5/8)
+25/11/19 16:34:51 INFO Executor: Finished task 1.0 in stage 5.0 (TID 12). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 12) in 431 ms on localhost (executor driver) (6/8)
+25/11/19 16:34:51 INFO Executor: Finished task 6.0 in stage 5.0 (TID 17). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 6.0 in stage 5.0 (TID 17) in 436 ms on localhost (executor driver) (7/8)
+25/11/19 16:34:51 INFO Executor: Finished task 2.0 in stage 5.0 (TID 13). 1968 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 13) in 445 ms on localhost (executor driver) (8/8)
+25/11/19 16:34:51 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool
+25/11/19 16:34:51 INFO DAGScheduler: ShuffleMapStage 5 (load_source_data) finished in 0.458 s
+25/11/19 16:34:51 INFO DAGScheduler: looking for newly runnable stages
+25/11/19 16:34:51 INFO DAGScheduler: running: Set()
+25/11/19 16:34:51 INFO DAGScheduler: waiting: Set()
+25/11/19 16:34:51 INFO DAGScheduler: failed: Set()
+25/11/19 16:34:51 INFO SparkContext: Starting job: load_source_data
+25/11/19 16:34:51 INFO DAGScheduler: Got job 5 (load_source_data) with 1 output partitions
+25/11/19 16:34:51 INFO DAGScheduler: Final stage: ResultStage 7 (load_source_data)
+25/11/19 16:34:51 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+25/11/19 16:34:51 INFO DAGScheduler: Missing parents: List()
+25/11/19 16:34:51 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[33] at load_source_data), which has no missing parents
+25/11/19 16:34:51 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 12.5 KiB, free 32.2 GiB)
+25/11/19 16:34:51 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 5.9 KiB, free 32.2 GiB)
+25/11/19 16:34:51 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on localhost:38155 (size: 5.9 KiB, free: 32.2 GiB)
+25/11/19 16:34:51 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1611
+25/11/19 16:34:51 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[33] at load_source_data) (first 15 tasks are for partitions Vector(0))
+25/11/19 16:34:51 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+25/11/19 16:34:51 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 19) (localhost, executor driver, partition 0, NODE_LOCAL, 8999 bytes)
+25/11/19 16:34:51 INFO Executor: Running task 0.0 in stage 7.0 (TID 19)
+25/11/19 16:34:51 INFO ShuffleBlockFetcherIterator: Getting 8 (480.0 B) non-empty blocks including 8 (480.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+25/11/19 16:34:51 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+25/11/19 16:34:51 INFO Executor: Finished task 0.0 in stage 7.0 (TID 19). 3995 bytes result sent to driver
+25/11/19 16:34:51 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 19) in 13 ms on localhost (executor driver) (1/1)
+25/11/19 16:34:51 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool
+25/11/19 16:34:51 INFO DAGScheduler: ResultStage 7 (load_source_data) finished in 0.021 s
+25/11/19 16:34:51 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+25/11/19 16:34:51 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
+25/11/19 16:34:51 INFO DAGScheduler: Job 5 finished: load_source_data, took 0.026125 s
+load_transactions      : Loaded 318387 records from "test.csv"
+load_transactions      : Test extended with �^train.csv�Y�$9�&�>��2_r�R(o�^�u4z�����E���HX�[D���[����<�L)T�jJ�{��G�����gB�O�r~9<<�|w{�q����������p�|���������`��v����{�?���?k   ����Ǘ���Ϸ���/п�������ۗ��������3����" column
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/make_dataset.py", line 107, in <module>
+    LocalDatasetConverter().run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/make_datasets_spark.py", line 347, in run
+    source_data = self.load_transactions()
+  File "/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/make_dataset.py", line 33, in load_transactions
+    df = df_train.union(df_test)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 3929, in union
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pyspark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pyspark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
+pyspark.errors.exceptions.captured.AnalysisException: [NUM_COLUMNS_MISMATCH] UNION can only be performed on inputs with the same number of columns, but the first input has 1 columns and the second input has 2 columns.;
+'Union false, false
+:- Relation �^train.csv�Y�$9�&�>��2_r�R(o�^�u4z�����E���HX�[D���[����<�L)T�jJ�{��G�����gB�O�r~9<<�|w{�q����������p�|���������`��v����{�?���?k   ����Ǘ���Ϸ���/п�������ۗ��������3����#17] csv
++- Project 1�^test.csv�[��Ƒ.�>��v�Raq��e�E�v5��=�j�d��LTwVW���fO�1��#36, null AS�^train.csv�Y�$9�&�>��2_r�R(o�^�u4z�����E���HX�[D���[����<�L)T�jJ�{��G�����gB�O�r~9<<�|w{�q����������p�|���������`��v����{�?���?k       ����Ǘ���Ϸ���/п�������ۗ��������3����#50]
+   +- Relation 1�^test.csv�[��Ƒ.�>��v�Raq��e�E�v5��=�j�d��LTwVW���fO�1��#36] csv
+
+25/11/19 16:34:51 INFO SparkContext: Invoking stop() from shutdown hook
+25/11/19 16:34:51 INFO SparkContext: SparkContext is stopping with exitCode 0.
+25/11/19 16:34:51 INFO SparkUI: Stopped Spark web UI at http://localhost:4041
+25/11/19 16:34:51 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+25/11/19 16:34:51 INFO MemoryStore: MemoryStore cleared
+25/11/19 16:34:51 INFO BlockManager: BlockManager stopped
+25/11/19 16:34:51 INFO BlockManagerMaster: BlockManagerMaster stopped
+25/11/19 16:34:51 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+25/11/19 16:34:51 INFO SparkContext: Successfully stopped SparkContext
+25/11/19 16:34:51 INFO ShutdownHookManager: Shutdown hook called
+25/11/19 16:34:51 INFO ShutdownHookManager: Deleting directory /tmp/spark-d7f98597-2b37-47c1-9bad-26479483a619
+25/11/19 16:34:51 INFO ShutdownHookManager: Deleting directory /home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/.spark_local_dir/spark-d5fe9272-5eea-4f6b-be8d-b9ce4c8843ce
+25/11/19 16:34:51 INFO ShutdownHookManager: Deleting directory /home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/data/.spark_local_dir/spark-d5fe9272-5eea-4f6b-be8d-b9ce4c8843ce/pyspark-0e492caf-c58b-4916-8014-5cc417f02dd9
+(.venv) [andrey@andrey scenario_bowl2019]$ sh bin/run_all_scenarios.sh
+==== Folds split
+rm: cannot remove 'lightning_logs/': No such file or directory
+rm: cannot remove 'conf/embeddings_validation.work/': No such file or directory
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7f514ac8b040>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 16:35:33,280][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_a4a62c7de4   has status   PENDING
+[2025-11-19 16:35:33,284][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_a4a62c7de4   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 16:35:33,284][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 16:35:33,284][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 13584] Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+[2025-11-19 16:35:33,289][luigi-interface][INFO] - [pid 13584] Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+ERROR: [pid 13584] Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 103, in cross_val_split
+    df_target = TargetFile.read_table(self.conf, **self.conf['target'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1679, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "pandas/_libs/parsers.pyx", line 550, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 639, in pandas._libs.parsers.TextReader._get_header
+  File "pandas/_libs/parsers.pyx", line 850, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 861, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2021, in pandas._libs.parsers.raise_parser_error
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte
+[2025-11-19 16:35:33,297][luigi-interface][ERROR] - [pid 13584] Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 103, in cross_val_split
+    df_target = TargetFile.read_table(self.conf, **self.conf['target'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1679, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "pandas/_libs/parsers.pyx", line 550, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 639, in pandas._libs.parsers.TextReader._get_header
+  File "pandas/_libs/parsers.pyx", line 850, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 861, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2021, in pandas._libs.parsers.raise_parser_error
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_a4a62c7de4   has status   FAILED
+[2025-11-19 16:35:33,306][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_a4a62c7de4   has status   FAILED
+INFO: Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 16:35:33,306][luigi-interface][INFO] - Worker Worker(salt=7741475004, workers=10, host=andrey, username=andrey, pid=13566) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 1 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 16:35:33,307][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 1 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7f514ac8b040>)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+==== Device cuda:0 will be used
+
+==== Main track
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.cpc.CpcModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.SopNspModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.SopNspModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.bert.RtdModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['data_module.train_data.splitter.split_count=2', 'data_module.valid_data.splitter.split_count=2', 'pl_module.validation_metric.K=1', 'trainer.max_epochs=200', 'pl_module.lr_scheduler_partial.step_size=30', 'model_path=models/mles_model2.p', 'logger_name=mles_model2']
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: ['model_path=models/mles_model2.p', 'embed_file_name=mles2_embeddings']
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py:52: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_inference.py", line 56, in main
+    if 'torch_multiprocessing_sharing_strategy' in conf.inference_dataloader:
+omegaconf.errors.ConfigAttributeError: Missing key inference_dataloader
+    full_key: inference_dataloader
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7fd8268d2160>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 16:36:51,418][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_12b2838238   has status   PENDING
+[2025-11-19 16:36:51,449][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_12b2838238   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_barlow_twins_emb_lgbm_cf8a0511a1   has status   PENDING
+[2025-11-19 16:36:51,450][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_barlow_twins_emb_lgbm_cf8a0511a1   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_4_e7e321f4d1   has status   PENDING
+[2025-11-19 16:36:51,451][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_4_e7e321f4d1   has status   PENDING
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_f0b2ff9860   has status   PENDING
+[2025-11-19 16:36:51,452][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_f0b2ff9860   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_3_723d4fbaca   has status   PENDING
+[2025-11-19 16:36:51,453][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_3_723d4fbaca   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_2_4897adf2bd   has status   PENDING
+[2025-11-19 16:36:51,454][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_2_4897adf2bd   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_1_472098ba27   has status   PENDING
+[2025-11-19 16:36:51,454][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_1_472098ba27   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_0_46442dbf19   has status   PENDING
+[2025-11-19 16:36:51,455][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_barlow_twins_emb_0_46442dbf19   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_mles2_embeddings_lgbm_0c5e1ea11f   has status   PENDING
+[2025-11-19 16:36:51,457][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_mles2_embeddings_lgbm_0c5e1ea11f   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_4_f651dbdb88   has status   PENDING
+[2025-11-19 16:36:51,457][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_4_f651dbdb88   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_3_f780b8591e   has status   PENDING
+[2025-11-19 16:36:51,458][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_3_f780b8591e   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_2_189fc60f22   has status   PENDING
+[2025-11-19 16:36:51,459][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_2_189fc60f22   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_1_e333308324   has status   PENDING
+[2025-11-19 16:36:51,460][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_1_e333308324   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_0_64ea54aaed   has status   PENDING
+[2025-11-19 16:36:51,460][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles2_embeddings_0_64ea54aaed   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_rtd_embeddings_lgbm_690a7dc5d2   has status   PENDING
+[2025-11-19 16:36:51,462][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_rtd_embeddings_lgbm_690a7dc5d2   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_4_9b4f286482   has status   PENDING
+[2025-11-19 16:36:51,463][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_4_9b4f286482   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_3_98842f1127   has status   PENDING
+[2025-11-19 16:36:51,463][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_3_98842f1127   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_2_1dd042c54c   has status   PENDING
+[2025-11-19 16:36:51,464][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_2_1dd042c54c   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_1_485b62ec5a   has status   PENDING
+[2025-11-19 16:36:51,465][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_1_485b62ec5a   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_0_6246a31b9e   has status   PENDING
+[2025-11-19 16:36:51,465][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_rtd_embeddings_0_6246a31b9e   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_nsp_embeddings_lgbm_963490ac08   has status   PENDING
+[2025-11-19 16:36:51,467][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_nsp_embeddings_lgbm_963490ac08   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_4_9e019b4df9   has status   PENDING
+[2025-11-19 16:36:51,468][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_4_9e019b4df9   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_3_844c900bc8   has status   PENDING
+[2025-11-19 16:36:51,468][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_3_844c900bc8   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_2_0242a98325   has status   PENDING
+[2025-11-19 16:36:51,469][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_2_0242a98325   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_1_248f16c736   has status   PENDING
+[2025-11-19 16:36:51,470][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_1_248f16c736   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_0_d712aad65e   has status   PENDING
+[2025-11-19 16:36:51,471][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_nsp_embeddings_0_d712aad65e   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_sop_embeddings_lgbm_ecb895447d   has status   PENDING
+[2025-11-19 16:36:51,472][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_sop_embeddings_lgbm_ecb895447d   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_4_a325cbb846   has status   PENDING
+[2025-11-19 16:36:51,473][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_4_a325cbb846   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_3_d7e7c996cb   has status   PENDING
+[2025-11-19 16:36:51,474][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_3_d7e7c996cb   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_2_11381ff364   has status   PENDING
+[2025-11-19 16:36:51,475][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_2_11381ff364   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_1_28b0175c5d   has status   PENDING
+[2025-11-19 16:36:51,475][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_1_28b0175c5d   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_0_0e0ea18eea   has status   PENDING
+[2025-11-19 16:36:51,476][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_sop_embeddings_0_0e0ea18eea   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_cpc_embeddings_lgbm_7fc43317d2   has status   PENDING
+[2025-11-19 16:36:51,478][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_cpc_embeddings_lgbm_7fc43317d2   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_4_eff05e7dd7   has status   PENDING
+[2025-11-19 16:36:51,479][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_4_eff05e7dd7   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_3_97ee16ebc0   has status   PENDING
+[2025-11-19 16:36:51,480][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_3_97ee16ebc0   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_2_1309384cfb   has status   PENDING
+[2025-11-19 16:36:51,481][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_2_1309384cfb   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_1_18c700ac06   has status   PENDING
+[2025-11-19 16:36:51,481][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_1_18c700ac06   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_0_1f120944aa   has status   PENDING
+[2025-11-19 16:36:51,482][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_cpc_embeddings_0_1f120944aa   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_mles_embeddings_lgbm_08394e3edf   has status   PENDING
+[2025-11-19 16:36:51,483][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_mles_embeddings_lgbm_08394e3edf   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_4_5210b4a597   has status   PENDING
+[2025-11-19 16:36:51,484][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_4_5210b4a597   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_3_c427bc162b   has status   PENDING
+[2025-11-19 16:36:51,485][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_3_c427bc162b   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_2_b809d9b556   has status   PENDING
+[2025-11-19 16:36:51,486][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_2_b809d9b556   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_1_f36dd12e84   has status   PENDING
+[2025-11-19 16:36:51,486][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_1_f36dd12e84   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_0_74870c9999   has status   PENDING
+[2025-11-19 16:36:51,487][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_mles_embeddings_0_74870c9999   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_random_encoder_lgbm_5ae1d95071   has status   PENDING
+[2025-11-19 16:36:51,489][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_random_encoder_lgbm_5ae1d95071   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_4_05e4742256   has status   PENDING
+[2025-11-19 16:36:51,490][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_4_05e4742256   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_3_3772d34f4a   has status   PENDING
+[2025-11-19 16:36:51,490][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_3_3772d34f4a   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_2_8fe0c09fe9   has status   PENDING
+[2025-11-19 16:36:51,491][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_2_8fe0c09fe9   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_1_33bab7b3fe   has status   PENDING
+[2025-11-19 16:36:51,492][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_1_33bab7b3fe   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_0_3eeb8d65db   has status   PENDING
+[2025-11-19 16:36:51,492][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_random_encoder_0_3eeb8d65db   has status   PENDING
+INFO: Informed scheduler that task   ReportByFolds__embeddings_vali_baseline_lgbm_4bcd9216a8   has status   PENDING
+[2025-11-19 16:36:51,494][luigi-interface][INFO] - Informed scheduler that task   ReportByFolds__embeddings_vali_baseline_lgbm_4bcd9216a8   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_4_c94df0a96f   has status   PENDING
+[2025-11-19 16:36:51,495][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_4_c94df0a96f   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_3_d242503fff   has status   PENDING
+[2025-11-19 16:36:51,496][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_3_d242503fff   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_2_711b9ab570   has status   PENDING
+[2025-11-19 16:36:51,496][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_2_711b9ab570   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_1_0fa7759f8b   has status   PENDING
+[2025-11-19 16:36:51,497][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_1_0fa7759f8b   has status   PENDING
+INFO: Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_0_8ee17624f5   has status   PENDING
+[2025-11-19 16:36:51,498][luigi-interface][INFO] - Informed scheduler that task   FoldEstimator__embeddings_vali_baseline_0_8ee17624f5   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 16:36:51,498][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 16:36:51,498][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 13948] Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+[2025-11-19 16:36:51,505][luigi-interface][INFO] - [pid 13948] Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) running   FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+ERROR: [pid 13948] Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 103, in cross_val_split
+    df_target = TargetFile.read_table(self.conf, **self.conf['target'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1679, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "pandas/_libs/parsers.pyx", line 550, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 639, in pandas._libs.parsers.TextReader._get_header
+  File "pandas/_libs/parsers.pyx", line 850, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 861, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2021, in pandas._libs.parsers.raise_parser_error
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte
+[2025-11-19 16:36:51,513][luigi-interface][ERROR] - [pid 13948] Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) failed    FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 210, in run
+    new_deps = self._run_get_new_deps()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/worker.py", line 138, in _run_get_new_deps
+    task_gen = self.task.run()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 31, in run
+    folds = self.cross_val_split()
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/tasks/fold_splitter.py", line 103, in cross_val_split
+    df_target = TargetFile.read_table(self.conf, **self.conf['target'])
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 72, in read_table
+    df.append(self._read_pd(path, read_args))
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/ptls-validation/embeddings_validation/file_reader.py", line 49, in _read_pd
+    return pd.read_csv(path, **read_args)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 912, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 577, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1407, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/readers.py", line 1679, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "pandas/_libs/parsers.pyx", line 550, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 639, in pandas._libs.parsers.TextReader._get_header
+  File "pandas/_libs/parsers.pyx", line 850, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 861, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2021, in pandas._libs.parsers.raise_parser_error
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte
+INFO: Informed scheduler that task   FoldSplitter__embeddings_vali_f0b2ff9860   has status   FAILED
+[2025-11-19 16:36:51,519][luigi-interface][INFO] - Informed scheduler that task   FoldSplitter__embeddings_vali_f0b2ff9860   has status   FAILED
+INFO: Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 16:36:51,520][luigi-interface][INFO] - Worker Worker(salt=3830937126, workers=10, host=andrey, username=andrey, pid=13929) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 56 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+* 55 were left pending, among these:
+    * 55 had failed dependencies:
+        - 45 FoldEstimator(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, model_name=lgbm, feature_name=barlow_twins_embeddings, fold_id=0, total_cpu_count=20) ...
+        - 9 ReportByFolds(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, total_cpu_count=20, model_name=lgbm, feature_name=barlow_twins_embeddings) ...
+        - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, total_cpu_count=20)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 16:36:51,541][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 56 tasks of which:
+* 1 failed:
+    - 1 FoldSplitter(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>)
+* 55 were left pending, among these:
+    * 55 had failed dependencies:
+        - 45 FoldEstimator(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, model_name=lgbm, feature_name=barlow_twins_embeddings, fold_id=0, total_cpu_count=20) ...
+        - 9 ReportByFolds(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, total_cpu_count=20, model_name=lgbm, feature_name=barlow_twins_embeddings) ...
+        - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7fd8268d2160>, total_cpu_count=20)
+
+This progress looks :( because there were failed tasks
+
+===== Luigi Execution Summary =====
+
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['pl_module.loss.sampling_strategy.neg_count=5', 'model_path=models/mles_model_ft.p']
+Error locating target 'ptls.frames.coles.CoLESModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['pretrained_encoder_path=models/mles_model_ft.p', '+data_module.train_drop_last=true']
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_train_module.py:45: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Error locating target 'ptls.frames.cpc.CpcModule', set env var HYDRA_FULL_ERROR=1 to see chained exception.
+full_key: pl_module
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: []
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['+data_module.train_drop_last=true']
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+cp: cannot stat 'models/barlow_twins_model.p': No such file or directory
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+The version_base parameter is not specified.
+Please specify a compatibility version level, or None.
+Will assume defaults for version 1.1
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py:53: UserWarning:
+config_path is not specified in @hydra.main().
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/changes_to_hydra_main_config_path for more information.
+  @hydra.main()
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/hydra/_internal/hydra.py:119: UserWarning: Future Hydra versions will no longer change working directory at job runtime by default.
+See https://hydra.cc/docs/1.2/upgrades/1.1_to_1.2/changes_to_job_working_dir/ for more information.
+  ret = run_job(
+Global seed set to 42
+Error executing job with overrides: ['+data_module.train_drop_last=true']
+Traceback (most recent call last):
+  File "/home/andrey/PycharmProjects/ptls-experiments/.venv/src/pytorch-lifestream/ptls/pl_fit_target.py", line 60, in main
+    if conf.data_module.setup.split_by == 'embeddings_validation':
+omegaconf.errors.ConfigAttributeError: Missing key setup
+    full_key: data_module.setup
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+/home/andrey/PycharmProjects/ptls-experiments/.venv/lib/python3.8/site-packages/luigi/parameter.py:296: UserWarning: Parameter "conf" with value "<embeddings_validation.config.Config object at 0x7f761a0c9ac0>" is not of type string.
+  warnings.warn('Parameter "{}" with value "{}" is not of type string.'.format(param_name, param_value))
+[2025-11-19 16:37:27,963][luigi][INFO] - logging configured by default settings
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_17207c8ef4   has status   PENDING
+[2025-11-19 16:37:27,980][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_17207c8ef4   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_7c6ed10c5f   has status   PENDING
+[2025-11-19 16:37:27,980][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_7c6ed10c5f   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_944d5a36bd   has status   PENDING
+[2025-11-19 16:37:27,980][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_944d5a36bd   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_6847072ae1   has status   PENDING
+[2025-11-19 16:37:27,981][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_6847072ae1   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_39089a4a0a   has status   PENDING
+[2025-11-19 16:37:27,981][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_39089a4a0a   has status   PENDING
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_61c6b24cae   has status   PENDING
+[2025-11-19 16:37:27,982][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_61c6b24cae   has status   PENDING
+INFO: Done scheduling tasks
+[2025-11-19 16:37:27,982][luigi-interface][INFO] - Done scheduling tasks
+INFO: Running Worker with 10 processes
+[2025-11-19 16:37:27,982][luigi-interface][INFO] - Running Worker with 10 processes
+INFO: [pid 14114] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/rtd_finetuning_results.json)
+[2025-11-19 16:37:27,989][luigi-interface][INFO] - [pid 14114] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/rtd_finetuning_results.json)
+INFO: [pid 14114] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/rtd_finetuning_results.json)
+[2025-11-19 16:37:27,992][luigi-interface][INFO] - [pid 14114] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=rtd_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/rtd_finetuning_results.json)
+INFO: [pid 14115] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/barlow_twins_finetuning_results.json)
+[2025-11-19 16:37:27,994][luigi-interface][INFO] - [pid 14115] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/barlow_twins_finetuning_results.json)
+INFO: [pid 14115] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/barlow_twins_finetuning_results.json)
+[2025-11-19 16:37:27,997][luigi-interface][INFO] - [pid 14115] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=barlow_twins_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/barlow_twins_finetuning_results.json)
+INFO: [pid 14117] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/fit_target_results.json)
+[2025-11-19 16:37:27,998][luigi-interface][INFO] - [pid 14117] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/fit_target_results.json)
+INFO: [pid 14117] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/fit_target_results.json)
+[2025-11-19 16:37:28,002][luigi-interface][INFO] - [pid 14117] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=fit_target, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/fit_target_results.json)
+INFO: [pid 14119] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/mles_finetuning_results.json)
+[2025-11-19 16:37:28,004][luigi-interface][INFO] - [pid 14119] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/mles_finetuning_results.json)
+INFO: [pid 14119] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/mles_finetuning_results.json)
+[2025-11-19 16:37:28,007][luigi-interface][INFO] - [pid 14119] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=mles_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/mles_finetuning_results.json)
+INFO: [pid 14121] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/cpc_finetuning_results.json)
+[2025-11-19 16:37:28,011][luigi-interface][INFO] - [pid 14121] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/cpc_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_944d5a36bd   has status   DONE
+[2025-11-19 16:37:28,012][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_rtd_finetuning_944d5a36bd   has status   DONE
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_7c6ed10c5f   has status   DONE
+[2025-11-19 16:37:28,013][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_barlow_twins_fin_7c6ed10c5f   has status   DONE
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_61c6b24cae   has status   DONE
+[2025-11-19 16:37:28,015][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_fit_target_61c6b24cae   has status   DONE
+INFO: [pid 14121] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/cpc_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_39089a4a0a   has status   DONE
+[2025-11-19 16:37:28,016][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_mles_finetuning_39089a4a0a   has status   DONE
+[2025-11-19 16:37:28,015][luigi-interface][INFO] - [pid 14121] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ExternalScore(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, name=cpc_finetuning, external_path=/home/andrey/PycharmProjects/ptls-experiments/scenario_bowl2019/results/cpc_finetuning_results.json)
+INFO: Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_6847072ae1   has status   DONE
+[2025-11-19 16:37:28,019][luigi-interface][INFO] - Informed scheduler that task   ExternalScore__embeddings_vali__home_andrey_Pyc_cpc_finetuning_6847072ae1   has status   DONE
+INFO: [pid 14124] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+[2025-11-19 16:37:28,025][luigi-interface][INFO] - [pid 14124] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) running   ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+INFO: [pid 14124] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+[2025-11-19 16:37:28,129][luigi-interface][INFO] - [pid 14124] Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) done      ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+INFO: Informed scheduler that task   ReportCollect__embeddings_vali_20_17207c8ef4   has status   DONE
+[2025-11-19 16:37:28,131][luigi-interface][INFO] - Informed scheduler that task   ReportCollect__embeddings_vali_20_17207c8ef4   has status   DONE
+INFO: Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) was stopped. Shutting down Keep-Alive thread
+[2025-11-19 16:37:28,131][luigi-interface][INFO] - Worker Worker(salt=6402461569, workers=10, host=andrey, username=andrey, pid=14094) was stopped. Shutting down Keep-Alive thread
+INFO:
+===== Luigi Execution Summary =====
+
+Scheduled 6 tasks of which:
+* 6 ran successfully:
+    - 5 ExternalScore(...)
+    - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+[2025-11-19 16:37:28,134][luigi-interface][INFO] -
+===== Luigi Execution Summary =====
+
+Scheduled 6 tasks of which:
+* 6 ran successfully:
+    - 5 ExternalScore(...)
+    - 1 ReportCollect(conf=<embeddings_validation.config.Config object at 0x7f761a0c9ac0>, total_cpu_count=20)
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+(.venv) [andrey@andrey scenario_bowl2019]$
